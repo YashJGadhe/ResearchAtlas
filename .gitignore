@@ -56,3 +56,8 @@ check_month_sources.py
 inspect_doc.py
 verify_date_range.py
 revert_jan1_placeholders.py
+
+# Local runtime DB
+*.db
+*.sqlite
+*.sqlite3
