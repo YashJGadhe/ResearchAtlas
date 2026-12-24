@@ -65,3 +65,9 @@ verify_duplicates.py
 verify_january_filter.py
 verify_true_duplicates.py
 wipe_papers.py
+
+# Maintenance & debug scripts
+scripts/
+
+# Tests (optional — keep if you want CI to run them)
+tests/
