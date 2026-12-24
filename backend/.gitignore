@@ -33,3 +33,35 @@ logs/
 # Excel exports (temp)
 *.xlsx
 !sample_*.xlsx
+
+# Local runtime DB & temp data
+scheduler.db
+*.db
+*.sqlite
+*.sqlite3
+orcid_comparison.json
+data/
+
+# One-off diagnostic, backfill, and fix scripts
+backfill_months.py
+check_db.py
+check_db_state.py
+check_month_sources.py
+clean_authors.py
+clean_existing_db.py
+cleanup_db_fields.py
+final_fix.py
+fix_all_authors.py
+fix_years.py
+inspect_doc.py
+inspect_paper.py
+main_backup.py
+nuke_typos.py
+phase0_audit.py
+test_fix.py
+test_wos.py
+verify_date_range.py
+verify_duplicates.py
+verify_january_filter.py
+verify_true_duplicates.py
+wipe_papers.py
