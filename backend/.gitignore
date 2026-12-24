@@ -71,3 +71,6 @@ scripts/
 
 # Tests (optional — keep if you want CI to run them)
 tests/
+
+# Maintenance scripts inside app package
+app/scripts/
