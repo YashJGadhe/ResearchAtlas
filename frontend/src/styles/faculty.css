@@ -1,0 +1,174 @@
+/* ============================================================
+   Faculty page — responsive
+   ============================================================ */
+
+/* ---------- Table: hide on mobile, cards replace it ---------- */
+.faculty-table-wrap { display: block; }
+.faculty-cards-wrap { display: none; }
+
+@media (max-width: 900px) {
+  /* Table has 12 columns — switch to cards earlier than Papers */
+  .faculty-table-wrap { display: none; }
+  .faculty-cards-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* ---------- Mobile faculty card ---------- */
+.faculty-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.faculty-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.faculty-card-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 2px 0;
+}
+
+.faculty-card-sub {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+.faculty-card-updated {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
+/* ---------- Metrics groups ---------- */
+.faculty-metrics-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+
+.faculty-metric-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.faculty-metric-group.gs {
+  background: #EFF6FF;
+  border-left: 3px solid #2563EB;
+}
+.faculty-metric-group.scopus {
+  background: #ECFDF5;
+  border-left: 3px solid #059669;
+}
+.faculty-metric-group.wos {
+  background: #FEF3C7;
+  border-left: 3px solid #D97706;
+}
+
+.faculty-metric-group-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.faculty-metric-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex: 1;
+}
+
+.faculty-metric-value {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 44px;
+}
+
+.faculty-metric-value-num {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.faculty-metric-value-num.is-missing {
+  color: var(--text-tertiary);
+  font-weight: 400;
+}
+
+.faculty-metric-value-label {
+  font-size: 10px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* ---------- Actions ---------- */
+.faculty-card-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 6px;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.faculty-card-actions .btn {
+  font-size: 12px;
+  padding: 8px 6px;
+}
+
+/* ---------- Deleted card ---------- */
+.faculty-card.is-deleted {
+  border-left: 3px solid var(--error);
+}
+
+/* ---------- Deleted tab: hide table, show cards on mobile ---------- */
+.faculty-deleted-table-wrap { display: block; }
+.faculty-deleted-cards-wrap { display: none; }
+
+@media (max-width: 768px) {
+  .faculty-deleted-table-wrap { display: none; }
+  .faculty-deleted-cards-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* ---------- Tabs ---------- */
+@media (max-width: 480px) {
+  .faculty-metric-group {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .faculty-metric-group-label {
+    min-width: 0;
+  }
+  .faculty-card-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

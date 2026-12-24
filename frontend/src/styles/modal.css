@@ -1,0 +1,37 @@
+/* ============================================================
+   Modals — global mobile-friendly behavior
+   ============================================================
+   These rules apply to modals that use the standard backdrop
+   pattern (position:fixed + flex center). They upgrade them
+   to a bottom-sheet style on mobile without touching JSX.
+   ============================================================ */
+
+@media (max-width: 640px) {
+  /* Any fixed-backdrop modal in the app: give it a full-screen shell */
+  body.modal-open {
+    overflow: hidden;
+  }
+
+  /* Reduce modal padding a bit on small screens */
+  .modal-content,
+  [role="dialog"] {
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* ---------- Shared safe-area helper ---------- */
+.safe-area-bottom {
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+}
+
+/* ---------- Toast repositioned on mobile ---------- */
+@media (max-width: 640px) {
+  .toast-container {
+    top: var(--space-4) !important;
+    bottom: auto !important;
+    left: var(--space-3) !important;
+    right: var(--space-3) !important;
+    max-width: none !important;
+  }
+}

@@ -1,0 +1,54 @@
+/* ============================================================
+   Profile page — responsive two-column layout
+   ============================================================ */
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+@media (max-width: 1024px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-sidebar {
+  position: sticky;
+  top: 80px;
+}
+
+@media (max-width: 1024px) {
+  .profile-sidebar {
+    position: static;
+  }
+}
+
+/* Save bar becomes sticky bottom on mobile */
+.profile-savebar {
+  position: sticky;
+  bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .profile-savebar {
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+  .profile-savebar > * {
+    flex: 1;
+    min-width: 0;
+  }
+  .profile-savebar > .spacer {
+    display: none;
+  }
+}
+
+/* Identifier grid stacks on mobile */
+@media (max-width: 640px) {
+  .profile-identifier-grid {
+    grid-template-columns: 1fr !important;
+  }
+}

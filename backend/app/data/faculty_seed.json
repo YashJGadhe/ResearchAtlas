@@ -1,0 +1,155 @@
+[
+  {
+    "name": "Dr. Mangala Madankar",
+    "department": "CSE",
+    "designation": "HOD",
+    "google_scholar_id": "5t2M6y0AAAAJ",
+    "scopus_author_id": "55786580000",
+    "wos_author_id": "R-5522-2019",
+    "orcid_id": "0000-0001-9130-0161"
+  },
+  {
+    "name": "Dr. Apeksha Sakhare",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "rWcV8lsAAAAJ",
+    "scopus_author_id": "55791652400",
+    "wos_author_id": "R-5464-2019",
+    "orcid_id": "0000-0003-4387-3234"
+  },
+  {
+    "name": "Dr. Girish Talmale",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "hE7IPLoAAAAJ",
+    "scopus_author_id": "37049158500",
+    "wos_author_id": "R-5471-2019",
+    "orcid_id": "0000-0002-0180-5228"
+  },
+  {
+    "name": "Prof. Prashant K. Khobragade",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "huWWpbsAAAAJ",
+    "scopus_author_id": "56209222100",
+    "wos_author_id": "AAE-1312-2021",
+    "orcid_id": "0000-0002-9646-0604"
+  },
+  {
+    "name": "Dr. Atiya Khan",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "Gb-7uR0AAAAJ",
+    "scopus_author_id": "57289057700",
+    "wos_author_id": "AGH-2671-2022",
+    "orcid_id": "0000-0002-9845-5921"
+  },
+  {
+    "name": "Prof. Neha Purohit",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "XG_3XW8AAAAJ",
+    "scopus_author_id": "57289743900",
+    "wos_author_id": "AIB-7779-2022",
+    "orcid_id": "0000-0002-8796-6515"
+  },
+  {
+    "name": "Dr. Prasad Lokulwar",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "vyy9EyMAAAAJ",
+    "scopus_author_id": "57197762410",
+    "wos_author_id": "AAG-7649-2019",
+    "orcid_id": "0000-0001-7608-6080"
+  },
+  {
+    "name": "Dr. Shruti Thakur",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "cQ8t36oAAAAJ",
+    "scopus_author_id": "57487968600",
+    "wos_author_id": "AAT-7069-2021",
+    "orcid_id": "0000-0002-0619-8500"
+  },
+  {
+    "name": "Dr. Sarika Khandelwal",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "YBuPBIgAAAAJ",
+    "scopus_author_id": "37011347300",
+    "wos_author_id": "AFG-7712-2022",
+    "orcid_id": "0000-0003-3336-820X"
+  },
+  {
+    "name": "Prof. Ashish Soni",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "q0XAkNIAAAAJ",
+    "scopus_author_id": "58168806900",
+    "wos_author_id": "JWO-1600-2024",
+    "orcid_id": "0009-0004-1360-8944"
+  },
+  {
+    "name": "Prof. Anuradha Joshi",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "_Ci2bVIAAAAJ",
+    "scopus_author_id": "57197060288",
+    "wos_author_id": "LVR-9150-2024",
+    "orcid_id": "0009-0000-8173-9488"
+  },
+  {
+    "name": "Prof. Imran Ahmad",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "fNJdnXgAAAAJ",
+    "scopus_author_id": "58651062700",
+    "wos_author_id": null,
+    "orcid_id": "0009-0007-3132-4103"
+  },
+  {
+    "name": "Prof. Mrunali Dhone",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "xfnfseMAAAAJ",
+    "scopus_author_id": "58412672000",
+    "wos_author_id": "LVR-9137-2024",
+    "orcid_id": "0009-0004-2208-4521"
+  },
+  {
+    "name": "Dr. Aditya Turankar",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "im8Cuc4AAAAJ",
+    "scopus_author_id": "59465361300",
+    "wos_author_id": "LVR-9104-2024",
+    "orcid_id": "0009-0002-5665-1243"
+  },
+  {
+    "name": "Prof. Sonali Bhardwaj",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "GU_tG-IAAAAJ",
+    "scopus_author_id": null,
+    "wos_author_id": "ODL-0650-2025",
+    "orcid_id": "0009-0004-8142-6763"
+  },
+  {
+    "name": "Prof. Wani Bisen",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "gjHSQWYAAAAJ",
+    "scopus_author_id": "58888352900",
+    "wos_author_id": "IQW-9703-2023",
+    "orcid_id": "0000-0003-3975-7249"
+  },
+  {
+    "name": "Dr. Sonia Bajaj",
+    "department": "CSE",
+    "designation": "Professor",
+    "google_scholar_id": "QkiY9K4AAAAJ",
+    "scopus_author_id": "60031198500",
+    "wos_author_id": null,
+    "orcid_id": "0009-0003-7556-533X"
+  }
+]

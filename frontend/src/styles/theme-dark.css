@@ -1,0 +1,183 @@
+/* ============================================================
+   Research Atlas — Dark Theme
+   Applied when <html data-theme="dark">.
+   Slate palette (cool bluish-gray) matched to the light theme.
+   ============================================================ */
+
+:root[data-theme="dark"] {
+  /* ---------- Backgrounds ---------- */
+  --bg-app:         #0F172A;   /* slate-900 — page */
+  --bg-surface:     #1E293B;   /* slate-800 — cards */
+  --bg-subtle:      #334155;   /* slate-700 — hover, empty fills */
+
+  /* ---------- Text ---------- */
+  --text-primary:   #F1F5F9;   /* slate-100 */
+  --text-secondary: #CBD5E1;   /* slate-300 */
+  --text-tertiary:  #94A3B8;   /* slate-400 */
+  --text-inverse:   #0F172A;
+
+  /* ---------- Borders ---------- */
+  --border:         #334155;
+  --border-strong:  #475569;
+
+  /* ---------- Accents (lighter for contrast on dark) ---------- */
+  --accent:         #60A5FA;   /* blue-400 */
+  --accent-hover:   #93C5FD;   /* blue-300 */
+  --accent-subtle:  #1E3A8A;   /* blue-900 */
+
+  /* ---------- Status ---------- */
+  --success:        #34D399;   /* emerald-400 */
+  --success-bg:     #064E3B;   /* deep green */
+  --warning:        #FBBF24;   /* amber-400 */
+  --warning-bg:     #78350F;   /* deep amber */
+  --error:          #F87171;   /* red-400 */
+  --error-bg:       #7F1D1D;   /* deep red */
+
+  /* ---------- Shadows (subtle glows instead of drop shadows) ---------- */
+  --shadow-xs:      0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-sm:      0 1px 3px rgba(0, 0, 0, 0.4);
+  --shadow-md:      0 4px 6px -1px rgba(0, 0, 0, 0.45);
+  --shadow-lg:      0 10px 15px -3px rgba(0, 0, 0, 0.55);
+}
+
+/* ---------- Anti-flash: use native color-scheme for form controls ---------- */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+/* ---------- Smooth theme transition ---------- */
+html.theme-transition,
+html.theme-transition * {
+  transition: background-color 0.2s ease, border-color 0.2s ease,
+              color 0.15s ease !important;
+}
+
+/* ---------- Fix status-colored inline elements (badges, banners) ---------- */
+:root[data-theme="dark"] .badge-success {
+  background: #064E3B;
+  color: #6EE7B7;
+}
+:root[data-theme="dark"] .badge-warning {
+  background: #78350F;
+  color: #FCD34D;
+}
+:root[data-theme="dark"] .badge-error {
+  background: #7F1D1D;
+  color: #FCA5A5;
+}
+:root[data-theme="dark"] .badge-neutral {
+  background: #334155;
+  color: #CBD5E1;
+}
+
+/* ---------- Fix Quartile badges in Papers table ---------- */
+:root[data-theme="dark"] .papers-table-wrap th,
+:root[data-theme="dark"] .faculty-table-wrap th {
+  background: #1E293B !important;
+}
+
+/* ---------- Scrollbar in dark mode ---------- */
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: #475569;
+  border-color: #0F172A;
+}
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: #64748B;
+}
+
+/* ---------- Selection color ---------- */
+:root[data-theme="dark"] ::selection {
+  background: #3B82F6;
+  color: #F8FAFC;
+}
+
+/* ---------- Inputs, buttons adjust automatically via tokens ---------- */
+:root[data-theme="dark"] .input {
+  background: #0F172A;
+}
+
+:root[data-theme="dark"] .btn-secondary {
+  background: #1E293B;
+}
+:root[data-theme="dark"] .btn-secondary:hover:not(:disabled) {
+  background: #334155;
+}
+
+:root[data-theme="dark"] .btn-ghost:hover:not(:disabled) {
+  background: #334155;
+}
+
+/* ============================================================
+   Dark mode overrides for hardcoded inline colors
+   React serializes hex as rgb(), so we target rgb strings.
+   ============================================================ */
+
+/* ---------- "NEW row" in Papers table ---------- */
+/* #ECFDF5 → rgb(236, 253, 245) */
+:root[data-theme="dark"] tr[style*="rgb(236, 253, 245)"] {
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+/* ---------- "NEW" badge (#A7F3D0 → rgb(167, 243, 208)) ---------- */
+:root[data-theme="dark"] span[style*="rgb(167, 243, 208)"],
+:root[data-theme="dark"] .badge[style*="rgb(167, 243, 208)"] {
+  background: rgba(16, 185, 129, 0.25) !important;
+  color: #6EE7B7 !important;
+}
+
+/* ---------- Faculty table group headers ---------- */
+/* Google Scholar: #EFF6FF → rgb(239, 246, 255) */
+:root[data-theme="dark"] th[style*="rgb(239, 246, 255)"] {
+  background: rgba(37, 99, 235, 0.18) !important;
+  color: var(--text-primary) !important;
+}
+/* Scopus: #ECFDF5 → rgb(236, 253, 245) */
+:root[data-theme="dark"] th[style*="rgb(236, 253, 245)"] {
+  background: rgba(16, 185, 129, 0.18) !important;
+  color: var(--text-primary) !important;
+}
+/* WoS: #FEF3C7 → rgb(254, 243, 199) */
+:root[data-theme="dark"] th[style*="rgb(254, 243, 199)"] {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: var(--text-primary) !important;
+}
+
+/* ---------- Pale banner backgrounds on .card ---------- */
+/* #ECFDF5 (green banner) */
+:root[data-theme="dark"] .card[style*="rgb(236, 253, 245)"] {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+}
+/* #FFFBEB (warning banner) */
+:root[data-theme="dark"] .card[style*="rgb(255, 251, 235)"] {
+  background: rgba(245, 158, 11, 0.1) !important;
+  border-color: rgba(245, 158, 11, 0.3) !important;
+}
+/* #EFF6FF (info banner) */
+:root[data-theme="dark"] .card[style*="rgb(239, 246, 255)"] {
+  background: rgba(37, 99, 235, 0.1) !important;
+  border-color: rgba(37, 99, 235, 0.3) !important;
+}
+
+/* ---------- Make sure text inside those banners is readable ---------- */
+/* Pale-green banner text (#065F46, #047857) — brighten for dark */
+:root[data-theme="dark"] span[style*="rgb(6, 95, 70)"],
+:root[data-theme="dark"] div[style*="rgb(6, 95, 70)"],
+:root[data-theme="dark"] span[style*="rgb(4, 120, 87)"],
+:root[data-theme="dark"] div[style*="rgb(4, 120, 87)"] {
+  color: #6EE7B7 !important;
+}
+/* Amber banner text (#B45309, #92400E) */
+:root[data-theme="dark"] span[style*="rgb(180, 83, 9)"],
+:root[data-theme="dark"] div[style*="rgb(180, 83, 9)"],
+:root[data-theme="dark"] span[style*="rgb(146, 64, 14)"],
+:root[data-theme="dark"] div[style*="rgb(146, 64, 14)"] {
+  color: #FCD34D !important;
+}
+/* Info banner text (#1E40AF, #1E3A8A) */
+:root[data-theme="dark"] span[style*="rgb(30, 64, 175)"],
+:root[data-theme="dark"] div[style*="rgb(30, 64, 175)"],
+:root[data-theme="dark"] span[style*="rgb(30, 58, 138)"],
+:root[data-theme="dark"] div[style*="rgb(30, 58, 138)"] {
+  color: #93C5FD !important;
+}

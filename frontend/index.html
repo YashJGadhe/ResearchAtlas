@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Research Atlas — Automated Research & Development Tracking"
+    />
+    <title>Research Atlas</title>
+
+    <!-- Anti-flash: apply theme before React mounts -->
+    <script>
+      (function () {
+        try {
+          var KEY = "research_atlas_theme";
+          var stored = localStorage.getItem(KEY);
+          var theme;
+
+          if (stored === "light" || stored === "dark") {
+            theme = stored;
+          } else if (
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches
+          ) {
+            theme = "dark";
+          } else {
+            theme = "light";
+          }
+
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
+
+    <!-- Preload base CSS order (for reference; Vite injects the real one) -->
+    <style>
+      /* Background of html matches theme so no white flash between
+         anti-flash script and React hydration */
+      html[data-theme="dark"] {
+        background-color: #0F172A;
+      }
+      html[data-theme="light"] {
+        background-color: #F9FAFB;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

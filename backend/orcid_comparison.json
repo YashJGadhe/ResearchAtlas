@@ -1,0 +1,467 @@
+{
+  "Dr. Mangala Madankar": {
+    "orcid_id": "0000-0001-9130-0161",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 81,
+    "orcid_total": 27,
+    "our_by_year": {
+      "2026": 9,
+      "2025": 10,
+      "2024": 12,
+      "2023": 2,
+      "2022": 3,
+      "2021": 4,
+      "2020": 2,
+      "2019": 1,
+      "2018": 2,
+      "2017": 4,
+      "2016": 6,
+      "2015": 5,
+      "2014": 6,
+      "2013": 4,
+      "2012": 2
+    },
+    "orcid_by_year": {
+      "2025": 1,
+      "2024": 8,
+      "2023": 1,
+      "2022": 3,
+      "2021": 2,
+      "2017": 1,
+      "2016": 2,
+      "2015": 3,
+      "2014": 3,
+      "2013": 2,
+      "2012": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Apeksha Sakhare": {
+    "orcid_id": "0000-0003-4387-3234",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 83,
+    "orcid_total": 76,
+    "our_by_year": {
+      "2026": 6,
+      "2025": 16,
+      "2024": 12,
+      "2023": 3,
+      "2022": 3,
+      "2021": 3,
+      "2019": 1,
+      "2018": 2,
+      "2017": 4,
+      "2016": 1,
+      "2015": 6,
+      "2014": 8,
+      "2013": 5,
+      "2012": 2,
+      "2011": 1,
+      "2010": 4,
+      "1864": 1
+    },
+    "orcid_by_year": {
+      "2026": 2,
+      "2025": 16,
+      "2024": 12,
+      "2023": 3,
+      "2022": 3,
+      "2021": 3,
+      "2019": 1,
+      "2018": 2,
+      "2017": 4,
+      "2016": 1,
+      "2015": 6,
+      "2014": 8,
+      "2013": 4,
+      "2012": 2,
+      "2011": 1,
+      "2010": 3,
+      "1864": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Neha Purohit": {
+    "orcid_id": "0000-0002-8796-6515",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 30,
+    "orcid_total": 11,
+    "our_by_year": {
+      "2026": 3,
+      "2025": 11,
+      "2024": 1,
+      "2023": 6,
+      "2022": 5,
+      "2021": 1,
+      "2019": 3
+    },
+    "orcid_by_year": {
+      "2025": 1,
+      "2024": 1,
+      "2023": 5,
+      "2022": 3,
+      "2021": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Girish Talmale": {
+    "orcid_id": "0000-0002-0180-5228",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 53,
+    "orcid_total": 32,
+    "our_by_year": {
+      "2025": 8,
+      "2024": 1,
+      "2023": 1,
+      "2022": 4,
+      "2021": 9,
+      "2020": 1,
+      "2019": 3,
+      "2017": 3,
+      "2016": 2,
+      "2015": 4,
+      "2014": 8,
+      "2013": 1,
+      "2012": 1,
+      "2011": 2
+    },
+    "orcid_by_year": {
+      "2025": 6,
+      "2024": 1,
+      "2023": 1,
+      "2022": 4,
+      "2021": 7,
+      "2020": 1,
+      "2019": 2,
+      "2017": 1,
+      "2016": 2,
+      "2015": 3,
+      "2014": 3,
+      "2011": 1
+    },
+    "missing_from_db": [
+      {
+        "title": "A Review on Detection Approaches for Distributed Denial of Service Attacks",
+        "year": 2019,
+        "doi": null
+      }
+    ],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Atiya Khan": {
+    "orcid_id": "0000-0002-9845-5921",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 33,
+    "orcid_total": 23,
+    "our_by_year": {
+      "2026": 4,
+      "2025": 8,
+      "2024": 5,
+      "2023": 5,
+      "2022": 4,
+      "2021": 1,
+      "2015": 1,
+      "2013": 1,
+      "2010": 1,
+      "1985": 1
+    },
+    "orcid_by_year": {
+      "2026": 3,
+      "2025": 8,
+      "2024": 4,
+      "2023": 4,
+      "2022": 3,
+      "2021": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Prashant K. Khobragade": {
+    "orcid_id": "0000-0002-9646-0604",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 65,
+    "orcid_total": 33,
+    "our_by_year": {
+      "2026": 8,
+      "2025": 18,
+      "2024": 16,
+      "2023": 8,
+      "2022": 2,
+      "2019": 1,
+      "2017": 1,
+      "2016": 1,
+      "2015": 5,
+      "2014": 2
+    },
+    "orcid_by_year": {
+      "2026": 2,
+      "2025": 7,
+      "2024": 15,
+      "2023": 7,
+      "2022": 1,
+      "2014": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Prasad Lokulwar": {
+    "orcid_id": "0000-0001-7608-6080",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 62,
+    "orcid_total": 36,
+    "our_by_year": {
+      "2026": 5,
+      "2025": 8,
+      "2024": 16,
+      "2023": 5,
+      "2022": 9,
+      "2021": 8,
+      "2020": 1,
+      "2017": 1,
+      "2013": 3,
+      "2012": 1,
+      "2011": 1
+    },
+    "orcid_by_year": {
+      "2025": 4,
+      "2024": 15,
+      "2023": 5,
+      "2022": 7,
+      "2021": 3,
+      "2020": 1,
+      "2017": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Shruti Thakur": {
+    "orcid_id": "0000-0002-0619-8500",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 60,
+    "orcid_total": 35,
+    "our_by_year": {
+      "2026": 6,
+      "2025": 15,
+      "2024": 11,
+      "2023": 6,
+      "2022": 7,
+      "2021": 2,
+      "2020": 1,
+      "2019": 1,
+      "2018": 3
+    },
+    "orcid_by_year": {
+      "2026": 2,
+      "2025": 12,
+      "2024": 10,
+      "2023": 4,
+      "2022": 5
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Sarika Khandelwal": {
+    "orcid_id": "0000-0003-3336-820X",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 96,
+    "orcid_total": 66,
+    "our_by_year": {
+      "2027": 1,
+      "2026": 7,
+      "2025": 18,
+      "2024": 18,
+      "2023": 10,
+      "2022": 5,
+      "2019": 1,
+      "2018": 3,
+      "2017": 4,
+      "2016": 7,
+      "2015": 6,
+      "2014": 3,
+      "2013": 5,
+      "2010": 1
+    },
+    "orcid_by_year": {
+      "2026": 1,
+      "2025": 17,
+      "2024": 20,
+      "2023": 9,
+      "2022": 3,
+      "2019": 1,
+      "2018": 2,
+      "2017": 1,
+      "2016": 6,
+      "2015": 2,
+      "2014": 1,
+      "2013": 2,
+      "2010": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Ashish Soni": {
+    "orcid_id": "0009-0004-1360-8944",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 16,
+    "orcid_total": 9,
+    "our_by_year": {
+      "2026": 2,
+      "2025": 3,
+      "2024": 2,
+      "2023": 2,
+      "2022": 2,
+      "2018": 2,
+      "2017": 1
+    },
+    "orcid_by_year": {
+      "2026": 2,
+      "2025": 2,
+      "2024": 1,
+      "2023": 2
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Anuradha Joshi": {
+    "orcid_id": "0009-0000-8173-9488",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 9,
+    "orcid_total": 3,
+    "our_by_year": {
+      "2026": 1,
+      "2025": 2,
+      "2023": 4,
+      "2021": 2
+    },
+    "orcid_by_year": {
+      "2023": 3
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Imran Ahmad": {
+    "orcid_id": "0009-0007-3132-4103",
+    "orcid_status": "partial",
+    "orcid_error": "No works found in ORCID profile",
+    "our_total": 9,
+    "orcid_total": 0,
+    "our_by_year": {
+      "2026": 3,
+      "2025": 4,
+      "2023": 2
+    },
+    "orcid_by_year": {},
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Mrunali Dhone": {
+    "orcid_id": "0009-0004-2208-4521",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 18,
+    "orcid_total": 10,
+    "our_by_year": {
+      "2026": 2,
+      "2025": 7,
+      "2024": 3,
+      "2023": 4,
+      "2020": 1
+    },
+    "orcid_by_year": {
+      "2025": 5,
+      "2024": 3,
+      "2023": 2
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Aditya Turankar": {
+    "orcid_id": "0009-0002-5665-1243",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 24,
+    "orcid_total": 2,
+    "our_by_year": {
+      "2026": 5,
+      "2025": 5,
+      "2024": 4,
+      "2023": 1,
+      "2022": 1,
+      "2021": 2,
+      "2017": 1,
+      "2016": 1,
+      "2014": 1,
+      "2013": 1
+    },
+    "orcid_by_year": {
+      "2024": 2
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Sonali Bhardwaj": {
+    "orcid_id": "0009-0004-8142-6763",
+    "orcid_status": "partial",
+    "orcid_error": "No works found in ORCID profile",
+    "our_total": 0,
+    "orcid_total": 0,
+    "our_by_year": {},
+    "orcid_by_year": {},
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Prof. Wani Bisen": {
+    "orcid_id": "0000-0003-3975-7249",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 12,
+    "orcid_total": 3,
+    "our_by_year": {
+      "2026": 3,
+      "2024": 4,
+      "2023": 2,
+      "2022": 2,
+      "2016": 1
+    },
+    "orcid_by_year": {
+      "2024": 3
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  },
+  "Dr. Sonia Bajaj": {
+    "orcid_id": "0009-0003-7556-533X",
+    "orcid_status": "success",
+    "orcid_error": null,
+    "our_total": 14,
+    "orcid_total": 3,
+    "our_by_year": {
+      "2025": 2,
+      "2024": 2,
+      "2023": 2,
+      "2022": 4,
+      "2021": 1,
+      "2016": 1
+    },
+    "orcid_by_year": {
+      "2023": 2,
+      "2022": 1
+    },
+    "missing_from_db": [],
+    "extra_orcid_tagged": []
+  }
+}

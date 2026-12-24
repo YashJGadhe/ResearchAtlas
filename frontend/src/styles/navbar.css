@@ -1,0 +1,302 @@
+/* ============================================================
+   Navbar
+   ============================================================ */
+
+.navbar {
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  height: 60px;
+}
+
+/* ---------- Logo ---------- */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.navbar-logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+.navbar-logo-title {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.navbar-logo-sub {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  line-height: 1.2;
+}
+
+/* ---------- Nav tabs (desktop) ---------- */
+.navbar-tabs {
+  display: flex;
+  gap: 4px;
+  margin-left: var(--space-6);
+}
+
+.navbar-link {
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: transparent;
+  border-radius: var(--radius);
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+
+.navbar-link:hover {
+  text-decoration: none;
+  color: var(--text-primary);
+}
+
+.navbar-link.is-active {
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-subtle);
+}
+
+/* ---------- View-mode toggle ---------- */
+.navbar-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  font-size: 12px;
+}
+.navbar-toggle[data-active="true"] {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+.navbar-admin-actions {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- User menu ---------- */
+.navbar-user {
+  position: relative;
+  padding-left: var(--space-4);
+  border-left: 1px solid var(--border);
+}
+
+.navbar-user-trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: var(--radius);
+  color: inherit;
+}
+
+.navbar-user-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+.navbar-user-role {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+.navbar-user-caret {
+  font-size: 10px;
+  color: var(--text-tertiary);
+}
+
+.navbar-user-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 200px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 6px 0;
+  z-index: 200;
+}
+
+.navbar-user-menu-item {
+  display: block;
+  width: 100%;
+  padding: 8px 14px;
+  font-size: 13px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.navbar-user-menu-item:hover {
+  background: var(--bg-subtle);
+}
+
+.navbar-user-menu-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 4px 0;
+}
+
+/* ---------- Hamburger ---------- */
+.navbar-hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--radius);
+}
+.navbar-hamburger span {
+  display: block;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 1px;
+  transition: transform 0.2s;
+}
+
+@media (max-width: 900px) {
+  .navbar-hamburger {
+    display: flex;
+  }
+}
+
+/* ---------- Mobile drawer ---------- */
+.navbar-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  z-index: 200;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.navbar-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(320px, 88vw);
+  background: var(--bg-surface);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.12);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+.navbar-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.navbar-drawer-close {
+  background: transparent;
+  border: none;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.navbar-drawer-nav {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-3);
+  gap: 2px;
+}
+
+.navbar-drawer-nav .navbar-link {
+  padding: 12px 14px;
+  font-size: 14px;
+}
+
+.navbar-drawer-toggle {
+  margin: 8px var(--space-3);
+  justify-content: center;
+}
+
+.navbar-drawer-admin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.navbar-drawer-user {
+  margin-top: auto;
+  padding: var(--space-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.navbar-drawer-user-name {
+  font-size: 13px;
+  font-weight: 600;
+}
+.navbar-drawer-user-role {
+  font-size: 11px;
+  color: var(--text-tertiary);
+}
+
+/* ---------- Responsive tweaks ---------- */
+@media (max-width: 900px) {
+  .navbar-inner {
+    gap: var(--space-3);
+    height: 56px;
+  }
+  .navbar-logo-sub {
+    display: none;
+  }
+  .container.navbar-inner {
+    padding: 0 var(--space-4);
+  }
+}

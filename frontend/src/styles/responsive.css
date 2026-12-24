@@ -1,0 +1,258 @@
+/* ============================================================
+   Responsive utilities + breakpoints
+   Breakpoints:
+     mobile  : < 480px
+     tablet  : 480px – 768px
+     laptop  : 768px – 1024px
+     desktop : > 1024px
+   ============================================================ */
+
+/* ---------- Container is already fluid via global.css ---------- */
+
+/* ---------- Responsive grids ---------- */
+.grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .grid-4,
+  .grid-3,
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+/* ---------- Visibility utilities ---------- */
+.hide-mobile  { }
+.hide-tablet  { }
+.hide-desktop { }
+
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hide-tablet { display: none !important; }
+}
+@media (min-width: 1025px) {
+  .hide-desktop { display: none !important; }
+}
+
+.show-mobile { display: none !important; }
+@media (max-width: 768px) {
+  .show-mobile { display: initial !important; }
+}
+
+/* ---------- Table scroll wrapper ----------
+   Wrap wide tables in <div class="table-scroll"> to allow
+   horizontal scroll on narrow viewports. The shadow hints
+   the user that there's more content to the right. */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  position: relative;
+  border-radius: var(--radius-lg);
+}
+
+.table-scroll::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  background: linear-gradient(to right, rgba(255,255,255,0), rgba(0,0,0,0.04));
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.table-scroll:hover::after,
+.table-scroll:focus-within::after {
+  opacity: 1;
+}
+@media (min-width: 1025px) {
+  .table-scroll::after { display: none; }
+}
+
+/* ---------- Full-bleed on mobile ---------- */
+.full-bleed-mobile { }
+@media (max-width: 768px) {
+  .full-bleed-mobile {
+    margin-left: calc(-1 * var(--space-6));
+    margin-right: calc(-1 * var(--space-6));
+    border-radius: 0 !important;
+  }
+}
+
+/* ---------- Stack on mobile ---------- */
+.stack-mobile { }
+@media (max-width: 768px) {
+  .stack-mobile {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: var(--space-3) !important;
+  }
+}
+
+/* ---------- Responsive text sizes ---------- */
+@media (max-width: 768px) {
+  h1 { font-size: 20px; }
+  h2 { font-size: 18px; }
+  h3 { font-size: 15px; }
+
+  .container {
+    padding: 0 var(--space-4);
+  }
+}
+
+/* ---------- Focus outlines (accessibility) ---------- */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+button:focus-visible,
+a:focus-visible {
+  outline-offset: 1px;
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================================
+   Papers table — horizontal scroll affordance
+   ============================================================ */
+
+/* Only apply when the container is actually scrollable */
+.table-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  position: relative;
+  /* Slightly taller bottom padding so the scrollbar doesn't crowd rows */
+  padding-bottom: 4px;
+}
+
+/* Slimmer, more visible scrollbar */
+.table-scroll::-webkit-scrollbar {
+  height: 10px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+  border-radius: 5px;
+}
+
+/* Sticky first column (Sr) — keeps row numbers visible while scrolling */
+@media (min-width: 769px) {
+  .table-scroll table thead th:nth-child(1),
+  .table-scroll table tbody td:nth-child(1) {
+    position: sticky;
+    left: 0;
+    background: var(--bg-surface);
+    z-index: 1;
+    /* subtle shadow to separate from scrolling content */
+    box-shadow: 4px 0 6px -4px rgba(0, 0, 0, 0.08);
+  }
+
+  /* If the first column is the number column, tint slightly */
+  .table-scroll table thead th:nth-child(1) {
+    background: var(--bg-subtle);
+  }
+}
+
+/* ============================================================
+   DualScrollTable — synced top + bottom horizontal scrollbars
+   ============================================================ */
+
+.dual-scroll-table {
+  position: relative;
+  width: 100%;
+}
+
+/* The top scrollbar */
+.dual-scroll-table-top {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  /* Height of the scrollbar + a bit of breathing room */
+  height: 14px;
+  margin-bottom: 4px;
+  /* Show only the scrollbar track, hide the spacer div */
+  scrollbar-width: thin;
+}
+
+.dual-scroll-table-top::-webkit-scrollbar {
+  height: 10px;
+}
+
+.dual-scroll-table-top::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+.dual-scroll-table-top::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.dual-scroll-table-top::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+  border-radius: 5px;
+}
+
+/* The bottom container — this is where the table lives */
+.dual-scroll-table-bottom {
+  overflow-x: auto;
+  overflow-y: visible;
+  width: 100%;
+  padding-bottom: 4px;
+}
+
+/* Slim, consistent scrollbar */
+.dual-scroll-table-bottom::-webkit-scrollbar {
+  height: 10px;
+}
+
+.dual-scroll-table-bottom::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 5px;
+}
+
+.dual-scroll-table-bottom::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+.dual-scroll-table-bottom::-webkit-scrollbar-track {
+  background: var(--bg-subtle);
+  border-radius: 5px;
+}
+
+/* ---------- Mobile: single scrollbar is fine ---------- */
+@media (max-width: 768px) {
+  .dual-scroll-table-top {
+    display: none;
+  }
+}

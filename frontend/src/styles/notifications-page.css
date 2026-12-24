@@ -1,0 +1,88 @@
+/* ============================================================
+   Notifications page — tabs, buckets, layout
+   ============================================================ */
+
+/* ---------- Tabs ---------- */
+.notif-tabs {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 0;
+}
+
+.notif-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.notif-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.notif-tab:hover {
+  color: var(--text-primary);
+}
+
+.notif-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.notif-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  color: var(--text-tertiary);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.notif-tab.is-active .notif-tab-count {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+/* ---------- Bucket title ---------- */
+.notif-bucket-title {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin: 0 0 8px 0;
+  padding: 0 4px;
+}
+
+/* ---------- Page-level item adjustments ---------- */
+/* The .notif-item styles are reused from notifications.css */
+.notifications-page .notif-item {
+  border-radius: 0;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  .notif-tab {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+}

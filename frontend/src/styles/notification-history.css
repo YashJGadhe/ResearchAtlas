@@ -1,0 +1,727 @@
+/* ============================================================
+   Notification History — admin audit page
+   ============================================================ */
+
+/* ---------- Stats card ---------- */
+.nh-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.nh-stat {
+  padding: var(--space-4);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  text-align: center;
+}
+
+.nh-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-tertiary);
+  margin-bottom: 6px;
+}
+
+.nh-stat-value {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.nh-stat-sub {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.nh-stat.is-success { border-left: 3px solid #10B981; }
+.nh-stat.is-warning { border-left: 3px solid #F59E0B; }
+.nh-stat.is-error   { border-left: 3px solid #EF4444; }
+.nh-stat.is-info    { border-left: 3px solid #2563EB; }
+
+/* ---------- Filter tabs ---------- */
+.nh-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nh-tabs::-webkit-scrollbar { display: none; }
+
+.nh-tab {
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nh-tab:hover { color: var(--text-primary); }
+.nh-tab.is-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+
+.nh-tab-count {
+  background: var(--bg-subtle);
+  color: var(--text-tertiary);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.nh-tab.is-active .nh-tab-count {
+  background: var(--accent-subtle);
+  color: var(--accent);
+}
+
+/* ---------- Toolbar ---------- */
+.nh-toolbar {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  align-items: flex-end;
+  margin-bottom: var(--space-4);
+}
+
+@media (max-width: 768px) {
+  .nh-toolbar { flex-direction: column; align-items: stretch; }
+  .nh-toolbar > * { min-width: 0; }
+}
+
+/* ---------- Table ---------- */
+.nh-table-wrap {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.nh-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.nh-table thead th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.nh-checkbox-col { width: 36px; padding-right: 0 !important; }
+
+.nh-row {
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.nh-row:hover { background: var(--bg-subtle); }
+.nh-row.is-expanded { background: var(--bg-subtle); }
+
+.nh-row td {
+  padding: 12px 14px;
+  vertical-align: top;
+}
+
+/* Spacious 2-line recipient */
+.nh-recipient {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.nh-recipient-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 13px;
+}
+.nh-recipient-email {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  font-family: var(--font-mono);
+}
+
+/* Status pills */
+.nh-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.nh-status.is-sent     { background: #ECFDF5; color: #047857; }
+.nh-status.is-failed   { background: #FEF2F2; color: #B91C1C; }
+.nh-status.is-skipped  { background: #F3F4F6; color: #6B7280; }
+.nh-status.is-pending  { background: #FFFBEB; color: #B45309; }
+.nh-status.is-legacy   { background: #F5F3FF; color: #6D28D9; }
+
+/* Read state */
+.nh-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.nh-read.is-unread { color: #2563EB; font-weight: 600; }
+
+/* Priority dot */
+.nh-priority {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.nh-priority.is-info    { background: #2563EB; }
+.nh-priority.is-success { background: #10B981; }
+.nh-priority.is-warning { background: #F59E0B; }
+.nh-priority.is-error   { background: #EF4444; }
+
+/* ---------- Expanded row ---------- */
+.nh-expanded-row td {
+  padding: 0 !important;
+  background: var(--bg-subtle);
+}
+
+.nh-expanded {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px dashed var(--border);
+  display: grid;
+  gap: 12px;
+}
+
+.nh-expanded-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nh-expanded-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-tertiary);
+}
+
+.nh-expanded-value {
+  font-size: 13px;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.nh-expanded-title {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.nh-expanded-body {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.nh-expanded-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+/* ---------- Bulk action bar (sticky at bottom) ---------- */
+.nh-bulk-bar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  z-index: 100;
+  animation: nhBulkSlide 0.2s ease-out;
+}
+
+@keyframes nhBulkSlide {
+  from { transform: translate(-50%, 20px); opacity: 0; }
+  to   { transform: translate(-50%, 0); opacity: 1; }
+}
+
+.nh-bulk-count {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* ---------- Recipient drawer ---------- */
+.nh-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.5);
+  z-index: 200;
+  animation: nhFade 0.15s ease-out;
+}
+
+@keyframes nhFade {
+  from { opacity: 0; } to { opacity: 1; }
+}
+
+.nh-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(560px, 92vw);
+  background: var(--bg-surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.15);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  animation: nhSlideIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes nhSlideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+.nh-drawer-header {
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.nh-drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-5);
+}
+
+.nh-drawer-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: var(--space-5);
+}
+
+.nh-drawer-summary-cell {
+  padding: 12px 14px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius);
+}
+
+.nh-drawer-summary-value {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.nh-drawer-summary-label {
+  font-size: 11px;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* ---------- Empty state ---------- */
+.nh-empty {
+  padding: var(--space-10);
+  text-align: center;
+  color: var(--text-secondary);
+}
+.nh-empty-icon {
+  font-size: 40px;
+  opacity: 0.5;
+  margin-bottom: 12px;
+}
+.nh-empty-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .nh-table thead { display: none; }
+  .nh-table, .nh-table tbody, .nh-table tr, .nh-table td {
+    display: block;
+    width: 100%;
+  }
+  .nh-row {
+    padding: var(--space-3);
+    border-bottom: 1px solid var(--border);
+  }
+  .nh-row td {
+    padding: 4px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .nh-row td::before {
+    content: attr(data-label);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-tertiary);
+  }
+  .nh-checkbox-col { display: none; }
+}
+
+/* ============================================================
+   Batch 3 — Quick filters + auto-refresh + failed banner
+   ============================================================ */
+
+/* ---------- Quick filter chips ---------- */
+.nh-quick-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: var(--space-3);
+}
+
+.nh-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.nh-quick-chip:hover {
+  background: var(--bg-subtle);
+  border-color: var(--border-strong);
+  color: var(--text-primary);
+}
+
+.nh-quick-chip.is-active {
+  background: var(--bg-subtle);
+  font-weight: 600;
+}
+
+/* ---------- Auto-refresh toggle ---------- */
+.nh-auto-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nh-auto-refresh.is-on {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.nh-auto-refresh-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.nh-auto-refresh.is-on .nh-auto-refresh-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+  animation: nhPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes nhPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.6; transform: scale(0.85); }
+}
+
+/* ---------- Failed email banner ---------- */
+.nh-failed-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--error-bg);
+  border: 1px solid var(--error);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-4);
+  font-size: 13px;
+  color: var(--text-primary);
+}
+
+.nh-failed-banner-icon {
+  font-size: 20px;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.nh-failed-banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.nh-failed-banner-title {
+  font-weight: 600;
+  color: var(--error);
+  margin-bottom: 2px;
+}
+
+.nh-failed-banner-body {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.nh-failed-banner-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* ============================================================
+   Drop 3 — Mobile card layout + help note
+   ============================================================ */
+
+/* ---------- Header help note ---------- */
+.nh-help-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin-bottom: var(--space-4);
+}
+
+.nh-help-note-icon {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.nh-help-note strong {
+  color: var(--text-primary);
+}
+
+/* ---------- Mobile: stacked card layout ---------- */
+@media (max-width: 768px) {
+  /* Hide desktop table header */
+  .nh-table thead {
+    display: none;
+  }
+
+  /* Each row becomes its own card */
+  .nh-table,
+  .nh-table tbody,
+  .nh-table tr,
+  .nh-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .nh-table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  /* Row container */
+  .nh-row {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-3);
+    padding: var(--space-4);
+    cursor: pointer;
+    transition: box-shadow 0.15s, border-color 0.15s;
+  }
+
+  .nh-row:hover {
+    background: var(--bg-surface);
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  .nh-row.is-expanded {
+    border-color: var(--accent);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* Hide the checkbox column on mobile — no room */
+  .nh-checkbox-col {
+    display: none !important;
+  }
+
+  /* Every cell becomes a labeled row */
+  .nh-row td {
+    padding: 6px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    border: none;
+    text-align: right;
+  }
+
+  /* Insert a label using data-label attr */
+  .nh-row td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-tertiary);
+    text-align: left;
+    padding-right: 8px;
+  }
+
+  /* First cell (When) gets a bigger, bolder look */
+  .nh-row td:first-child {
+    padding-bottom: 12px;
+    margin-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+
+  /* Recipient 2-line block — right-aligned */
+  .nh-recipient {
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  /* Expanded row: full-width panel without card padding */
+  .nh-expanded-row {
+    display: block;
+    width: 100%;
+    margin-top: -12px;
+    margin-bottom: var(--space-3);
+  }
+
+  .nh-expanded-row td {
+    display: block !important;
+    padding: 0 !important;
+    border: none;
+  }
+
+  .nh-expanded {
+    padding: var(--space-4);
+    border: 1px solid var(--border);
+    border-top: none;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    background: var(--bg-subtle);
+  }
+
+  /* The entire table wrapper loses its outer card look on mobile */
+  .nh-table-wrap {
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    overflow: visible;
+  }
+
+  /* Bulk action bar — full width on mobile */
+  .nh-bulk-bar {
+    left: var(--space-3);
+    right: var(--space-3);
+    transform: none;
+    padding: 12px 14px;
+    gap: 8px;
+  }
+
+  @keyframes nhBulkSlideMobile {
+    from { transform: translateY(20px); opacity: 0; }
+    to   { transform: translateY(0); opacity: 1; }
+  }
+
+  .nh-bulk-bar {
+    animation: nhBulkSlideMobile 0.2s ease-out;
+  }
+
+  /* Toolbar: full-width fields stack */
+  .nh-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nh-toolbar > div,
+  .nh-toolbar > button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  /* Quick filter chips — horizontal scroll on mobile */
+  .nh-quick-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .nh-quick-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .nh-quick-chip {
+    flex-shrink: 0;
+  }
+
+  /* Stat tiles — 2 columns on mobile */
+  .nh-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Recipient drawer becomes full-width */
+  .nh-drawer {
+    width: 100vw;
+  }
+}

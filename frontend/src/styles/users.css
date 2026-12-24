@@ -1,0 +1,55 @@
+/* ============================================================
+   Users + Pending Registrations — responsive cards
+   ============================================================ */
+
+.users-table-wrap { display: block; }
+.users-cards-wrap { display: none; }
+
+@media (max-width: 768px) {
+  .users-table-wrap { display: none; }
+  .users-cards-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+}
+
+/* ---------- Card ---------- */
+.user-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-4);
+}
+
+.user-card.is-deleted {
+  border-left: 3px solid var(--error);
+}
+
+.user-card-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 6px;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.user-card-actions .btn {
+  font-size: 12px;
+  padding: 8px 6px;
+}
+
+/* Header of User Management page — actions wrap on mobile */
+@media (max-width: 640px) {
+  .users-header {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .users-header .spacer {
+    display: none;
+  }
+  .users-header > button {
+    width: 100%;
+  }
+}
